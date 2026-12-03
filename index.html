@@ -255,6 +255,25 @@ a.px.sfx:hover,a.px.sfx:focus-visible{background:var(--lapis);color:var(--card)}
 .note li{margin-block:4px}
 .afx-tbl td:first-child{white-space:nowrap}
 .afx-all{display:flex;flex-wrap:wrap;gap:8px}
+
+/* Favorites (الحافظة) */
+.secs button.fav{color:var(--ochre);margin-inline-end:6px;box-shadow:inset -1px 0 0 var(--line)}
+.secs button.fav[aria-pressed="true"]{background:var(--ochre-soft);color:var(--ochre)}
+.vfam{--ochre:var(--verd);--ochre-soft:var(--verd-soft)}
+.star{font:600 .85rem var(--f-ui);border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:3px 12px;cursor:pointer;line-height:1.5;white-space:nowrap}
+.star:hover{border-color:var(--ochre);color:var(--ochre)}
+.star[aria-pressed="true"]{background:var(--ochre-soft);border-color:var(--ochre);color:var(--ochre)}
+.star.icon{padding:0 8px;font-size:1.05rem;line-height:1.6}
+.fam .fmeta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:-2px}
+.fam .sec-tag{font:600 .72rem var(--f-ui);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 7px;direction:ltr}
+.entry-head .star{margin-inline-start:auto;align-self:center}
+.picker{display:flex;flex-direction:column;gap:14px}
+.picker .grp h3{font-size:.95rem;margin-bottom:6px;display:flex;gap:8px;align-items:baseline}
+.picker .grp h3 small{color:var(--muted);font-weight:500}
+.picker .chip{display:inline-flex;gap:6px;align-items:baseline}
+.picker .chip small{font:500 .78rem var(--f-ui);letter-spacing:0;color:var(--muted)}
+.picker .chip[aria-pressed="true"] small{color:inherit}
+.fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;font-family:var(--f-body)}
 </style>
 </head>
 <body>
@@ -263,7 +282,7 @@ a.px.sfx:hover,a.px.sfx:focus-visible{background:var(--lapis);color:var(--card)}
 <header class="top"><div class="wrap">
   <div class="brand"><b>حكايات العائلات</b><span>RADICES LATINAE</span></div>
   <div class="secs" role="group" aria-label="المستوى">
-    <button data-sec="a2">A2.1</button><button data-sec="b1">B1.1</button><button data-sec="b1_2">B1.2</button><button data-sec="b1_3">B1.3</button><button data-sec="b2_1">B2.1</button><button data-sec="b2_2">B2.2</button><button data-sec="b2_3">B2.3</button><button data-sec="v1_1" class="v first" title="الأفعال المركّبة">V1.1</button><button data-sec="v1_2" class="v" title="الأفعال المركّبة">V1.2</button><button data-sec="v1_3" class="v" title="الأفعال المركّبة">V1.3</button><button data-sec="tech">التقني</button>
+    <button data-sec="fav" class="fav" title="عائلات اخترتها من الأقسام كلها">★ الحافظة</button><button data-sec="a2">A2.1</button><button data-sec="b1">B1.1</button><button data-sec="b1_2">B1.2</button><button data-sec="b1_3">B1.3</button><button data-sec="b2_1">B2.1</button><button data-sec="b2_2">B2.2</button><button data-sec="b2_3">B2.3</button><button data-sec="v1_1" class="v first" title="الأفعال المركّبة">V1.1</button><button data-sec="v1_2" class="v" title="الأفعال المركّبة">V1.2</button><button data-sec="v1_3" class="v" title="الأفعال المركّبة">V1.3</button><button data-sec="tech">التقني</button>
   </div>
   <nav class="tabs" aria-label="الأقسام">
     <button data-tab="today">اليوم</button>
@@ -320,21 +339,28 @@ function pxChip(w, f){
 }
 function sxChip(w){ const s = sxHead(w); const a = s && AFX_HEAD.get(s.h); return a ? afxLink(w.sx, a) : `<bdi class="px sfx" dir="ltr">${w.sx}</bdi>`; }
 const SXW = { true: "جاءت مع الكلمة", false: "أضافتها الإنجليزية" };
-const SECTIONS = { a2: { name: "A2.1", long: "مستوى A2 · المجموعة الأولى", usage: "في الاستعمال" }, b1: { name: "B1.1", long: "مستوى B1 · المجموعة الأولى", usage: "في الاستعمال" }, b1_2: { name: "B1.2", long: "مستوى B1 · المجموعة الثانية", usage: "في الاستعمال" }, b1_3: { name: "B1.3", long: "مستوى B1 · المجموعة الثالثة", usage: "في الاستعمال" }, b2_1: { name: "B2.1", long: "مستوى B2 · المجموعة الأولى", usage: "في الاستعمال" }, b2_2: { name: "B2.2", long: "مستوى B2 · المجموعة الثانية", usage: "في الاستعمال" }, b2_3: { name: "B2.3", long: "مستوى B2 · المجموعة الثالثة", usage: "في الاستعمال" }, v1_1: { name: "V1.1", long: "الأفعال المركّبة · المجموعة الأولى", usage: "في الاستعمال", kind: "verb" }, v1_2: { name: "V1.2", long: "الأفعال المركّبة · المجموعة الثانية", usage: "في الاستعمال", kind: "verb" }, v1_3: { name: "V1.3", long: "الأفعال المركّبة · المجموعة الثالثة", usage: "في الاستعمال", kind: "verb" }, tech: { name: "التقني", long: "القسم التقني", usage: "في الاختبار" } };
+const SECTIONS = { a2: { name: "A2.1", long: "مستوى A2 · المجموعة الأولى", usage: "في الاستعمال" }, b1: { name: "B1.1", long: "مستوى B1 · المجموعة الأولى", usage: "في الاستعمال" }, b1_2: { name: "B1.2", long: "مستوى B1 · المجموعة الثانية", usage: "في الاستعمال" }, b1_3: { name: "B1.3", long: "مستوى B1 · المجموعة الثالثة", usage: "في الاستعمال" }, b2_1: { name: "B2.1", long: "مستوى B2 · المجموعة الأولى", usage: "في الاستعمال" }, b2_2: { name: "B2.2", long: "مستوى B2 · المجموعة الثانية", usage: "في الاستعمال" }, b2_3: { name: "B2.3", long: "مستوى B2 · المجموعة الثالثة", usage: "في الاستعمال" }, v1_1: { name: "V1.1", long: "الأفعال المركّبة · المجموعة الأولى", usage: "في الاستعمال", kind: "verb" }, v1_2: { name: "V1.2", long: "الأفعال المركّبة · المجموعة الثانية", usage: "في الاستعمال", kind: "verb" }, v1_3: { name: "V1.3", long: "الأفعال المركّبة · المجموعة الثالثة", usage: "في الاستعمال", kind: "verb" }, tech: { name: "التقني", long: "القسم التقني", usage: "في الاختبار" }, fav: { name: "الحافظة", long: "الحافظة · عائلات اخترتها", usage: "في الاستعمال", kind: "mixed" } };
 const isVerb = () => SECTIONS[sec].kind === "verb";
+const isFav = () => sec === "fav";
+const favIds = () => (P && Array.isArray(P.fav)) ? P.fav.filter(id => FAMILIES.some(f => f.id === id)) : [];
+const inFav = id => favIds().includes(id);
 const PV = { intr: "لازم: بلا مفعول", sep: "يُفصل: المفعول بين الفعل واللاحقة", ins: "لا يُفصل: المفعول بعد اللاحقة" };
 let sec = "tech", FAMS = [], SALL = [];
 try { const s = localStorage.getItem("ew-sec"); if (SECTIONS[s]) sec = s; } catch (e) {}
 function setSec(s){
   if (!SECTIONS[s]) return;
-  sec = s; FAMS = FAMILIES.filter(f => f.section === s); SALL = ALL.filter(x => x.f.section === s);
+  sec = s;
+  if (s === "fav") { const ids = favIds(); FAMS = ids.map(id => FAMILIES.find(f => f.id === id)); SALL = ALL.filter(x => ids.includes(x.f.id)); }
+  else { FAMS = FAMILIES.filter(f => f.section === s); SALL = ALL.filter(x => x.f.section === s); }
   try { localStorage.setItem("ew-sec", s); } catch (e) {}
   document.querySelectorAll(".secs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.sec === s ? "true" : "false"));
-  const si = document.getElementById("secInfo"); if (si) si.textContent = `${SECTIONS[s].long} · ${FAMS.length} عائلة · ${SALL.length} ${SECTIONS[s].kind === "verb" ? (SALL.length >= 3 && SALL.length <= 10 ? "تراكيب" : "تركيبًا") : "كلمة"}`;
+  const si = document.getElementById("secInfo"); if (si) {
+    const nv = SALL.filter(x => isVerbFam(x.f)).length, nw = SALL.length - nv;
+    si.textContent = s === "fav" ? `${SECTIONS[s].long} · ${FAMS.length} عائلة · ${nw} كلمة${nv ? ` و${nv} تركيبًا` : ""}` : `${SECTIONS[s].long} · ${FAMS.length} عائلة · ${SALL.length} ${SECTIONS[s].kind === "verb" ? (SALL.length >= 3 && SALL.length <= 10 ? "تراكيب" : "تركيبًا") : "كلمة"}`;
+  }
   document.documentElement.dataset.kind = SECTIONS[s].kind || "word";
   const pt = document.querySelector('nav.tabs [data-tab="prefixes"]'); if (pt) pt.textContent = SECTIONS[s].kind === "verb" ? "اللواحق" : "السوابق واللواحق";
 }
-setSec(sec);
 const secExams = () => P.exams.filter(e => (e.sec || "tech") === sec);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -344,6 +370,8 @@ const pick = (a, n) => shuffle(a).slice(0, n);
 const LS = "ew-progress-v1";
 let P = { cards: {}, exams: [], updatedAt: 0 };
 try { const raw = localStorage.getItem(LS); if (raw) P = Object.assign(P, JSON.parse(raw)); } catch (e) {}
+if (!Array.isArray(P.fav)) P.fav = [];
+setSec(sec);
 let remote = null, writing = false, pending = false, timer = null;
 function card(k){ return P.cards[k] || { b: 0, d: 0, r: 0, x: 0 }; }
 function saveLocal(){ try { localStorage.setItem(LS, JSON.stringify(P)); } catch (e) {} }
@@ -375,7 +403,7 @@ function setSync(on){
     remote = { ref };
     if (snap.exists) {
       const d = snap.data();
-      if ((d.updatedAt || 0) > (P.updatedAt || 0)) { P = Object.assign({ cards: {}, exams: [] }, JSON.parse(JSON.stringify(d))); saveLocal(); rerender(); }
+      if ((d.updatedAt || 0) > (P.updatedAt || 0)) { P = Object.assign({ cards: {}, exams: [], fav: [] }, JSON.parse(JSON.stringify(d))); if (!Array.isArray(P.fav)) P.fav = []; saveLocal(); setSec(sec); rerender(); }
       else if ((P.updatedAt || 0) > (d.updatedAt || 0)) flush();
     } else if (P.updatedAt) flush();
     setSync(true);
@@ -440,6 +468,8 @@ const SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 const spk = (t, label) => `<button class="speak" data-say="${esc(t)}" aria-label="${esc(label || "انطق " + t)}" title="انطق">${SPK}</button>`;
 document.addEventListener("click", e => {
   const s = e.target.closest("[data-say]"); if (s) { say(s.dataset.say); return; }
+  const st = e.target.closest("[data-star]"); if (st) { e.preventDefault(); toggleFav(st.dataset.star); if (isFav() && tab === "today" && st.closest(".fam")) { const y = window.scrollY; rerender(); window.scrollTo({ top: y }); } else { syncStars(); syncPicker(); } return; }
+  const pk = e.target.closest("[data-pick]"); if (pk) { e.preventDefault(); toggleFav(pk.dataset.pick); pk.setAttribute("aria-pressed", inFav(pk.dataset.pick)); syncStars(); syncPicker(); return; }
   const ax = e.target.closest('a[href^="#x/"]'); if (ax && tab === "stories" && curFam && location.hash !== "#" + curFam) { try { history.replaceState(null, "", "#" + curFam); } catch (er) {} }
   const a = e.target.closest(".hide-ar .sum .a"); if (a) a.classList.toggle("show");
 });
@@ -464,13 +494,28 @@ let tab = "today", curFam = null;
 function go(t, arg){ if (!(arg && arg.affix) && /^#x\//.test(location.hash)) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} } tab = t; document.querySelectorAll("nav.tabs button").forEach(b => b.setAttribute("aria-current", b.dataset.tab === t ? "page" : "false")); render(t, arg); window.scrollTo({ top: 0 }); }
 document.querySelectorAll("nav.tabs button").forEach(b => b.addEventListener("click", () => go(b.dataset.tab)));
 let lastArg = null;
-function render(t, arg){ lastArg = arg; ({ today: vToday, stories: vStories, practice: vPractice, exam: vExam, prefixes: vPrefixes }[t])(arg); }
+function render(t, arg){ lastArg = arg; if (isFav() && !FAMS.length && !(t === "prefixes" && arg && arg.affix)) { vFavEmpty(); return; } ({ today: vToday, stories: vStories, practice: vPractice, exam: vExam, prefixes: vPrefixes }[t])(arg); }
 function rerender(){ if (!quizActive) render(tab, lastArg); }
 
 function boxesHTML(f){ return `<div class="boxes" aria-hidden="true">${f.words.map(w => `<i data-b="${card(w.w).b}" title="${w.w}"></i>`).join("")}</div>`; }
 function famMastery(f){ return f.words.filter(w => card(w.w).b >= 4).length; }
 
+function vFavEmpty(){
+  view.innerHTML = `
+  <div class="stack">
+    <h1>الحافظة</h1>
+    <div class="fav-empty">
+      <p>الحافظة قسمٌ تجمع فيه العائلات المهمّة عندك من الأقسام كلها، فتقرؤها وتراجعها وتختبر نفسك فيها معًا كأنها قسمٌ واحد.</p>
+      <p class="muted">اختر العائلات من القائمة أدناه، أو اضغط «☆ أضف إلى الحافظة» في رأس أي حكاية أو بطاقة عائلة. وتقدّمك في كلماتها هو تقدّمك نفسه في أقسامها الأصلية.</p>
+    </div>
+    <div class="row" style="justify-content:space-between"><h2>اختر العائلات</h2><button class="btn" data-favshow disabled>اعرض الحافظة (<span data-favn>0</span>)</button></div>
+    ${pickerHTML()}
+    <div class="row"><button class="btn" data-favshow disabled>اعرض الحافظة (<span data-favn>0</span>)</button></div>
+  </div>`;
+  bindCommon();
+}
 function vToday(){
+  if (isFav() && !FAMS.length) { vFavEmpty(); return; }
   const due = dueList(), fresh = newList();
   const seen = SALL.filter(x => card(x.key).b > 0).length;
   const mastered = SALL.filter(x => card(x.key).b >= 4).length;
@@ -498,21 +543,59 @@ function vToday(){
     <div class="stat"><b>${last ? last.s + " من " + last.n : "—"}</b><span>آخر اختبار شامل</span></div>
   </div>
   <div class="row" style="justify-content:space-between;margin-bottom:12px">
-    <h2>العائلات</h2>
+    <h2>${isFav() ? "عائلات الحافظة" : "العائلات"}</h2>${isFav() ? `<a href="#favPick" class="back" onclick="const d=document.getElementById('favPick');if(d){d.open=true;}">أضف أو أزل</a>` : ""}
     <div class="legend"><span><i></i>لم تبدأ</span><span><i style="background:var(--bad)"></i>أُخطئت</span><span><i style="background:var(--ochre)"></i>في الطريق</span><span><i style="background:var(--good)"></i>أُتقنت</span></div>
   </div>
   <div class="fam-grid">${FAMS.map(f => `
-    <div class="fam">
+    <div class="fam${isVerbFam(f) ? " vfam" : ""}">
       <div class="t"><span class="root-t">${f.root}</span><span class="core">${f.core}</span></div>
+      <div class="fmeta">${isFav() ? `<span class="sec-tag">${SECTIONS[f.section].name}</span>` : "<span></span>"}${starBtn(f.id, true)}</div>
       ${boxesHTML(f)}
       <span class="muted" style="font-size:.82rem">${famMastery(f)} من ${f.words.length} متقَنة</span>
       <div class="acts"><button class="btn ghost small" data-read="${f.id}">اقرأ</button><button class="btn ghost small" data-quiz="${f.id}">اختبر</button><button class="btn ghost small" data-flash="${f.id}">بطاقات</button></div>
-    </div>`).join("")}</div>`;
+    </div>`).join("")}</div>
+  ${isFav() ? `<details class="panel" id="favPick" style="margin-top:20px"><summary><b>أضف عائلات أو أزلها</b> <span class="muted">(<span data-favn>${FAMS.length}</span> في الحافظة)</span></summary><div style="margin-top:12px">${pickerHTML()}<div class="row" style="margin-top:14px"><button class="btn" id="favDone">تمّ، حدّث الحافظة</button></div></div></details>` : ""}`;
   $("#startDaily").onclick = startDaily;
+  if ($("#favDone")) $("#favDone").onclick = () => { if (!favIds().length) { vFavEmpty(); return; } rerender(); };
   bindCommon();
+}
+const starLabel = on => on ? "★ في الحافظة" : "☆ أضف إلى الحافظة";
+const starBtn = (id, icon) => { const on = inFav(id); return `<button class="star${icon ? " icon" : ""}" data-star="${id}" aria-pressed="${on}" title="${on ? "أزل من الحافظة" : "أضف إلى الحافظة"}" aria-label="${on ? "أزل من الحافظة" : "أضف إلى الحافظة"}">${icon ? (on ? "★" : "☆") : starLabel(on)}</button>`; };
+function toggleFav(id){
+  if (!FAMILIES.some(f => f.id === id)) return false;
+  const ids = favIds(), on = !ids.includes(id);
+  P.fav = on ? ids.concat(id) : ids.filter(x => x !== id);
+  save();
+  if (isFav()) setSec("fav"); else { const si = document.querySelector('.secs button[data-sec="fav"]'); if (si) si.title = `عائلات اخترتها من الأقسام كلها (${P.fav.length})`; }
+  return on;
+}
+function syncStars(){
+  document.querySelectorAll("[data-star]").forEach(b => {
+    const on = inFav(b.dataset.star), icon = b.classList.contains("icon");
+    b.setAttribute("aria-pressed", on); b.title = on ? "أزل من الحافظة" : "أضف إلى الحافظة"; b.setAttribute("aria-label", b.title);
+    b.textContent = icon ? (on ? "★" : "☆") : starLabel(on);
+  });
+}
+const SEC_ORDER = ["a2", "b1", "b1_2", "b1_3", "b2_1", "b2_2", "b2_3", "v1_1", "v1_2", "v1_3", "tech"];
+function pickerHTML(){
+  return `<div class="picker">${SEC_ORDER.map(k => {
+    const fs = FAMILIES.filter(f => f.section === k); if (!fs.length) return "";
+    const n = fs.filter(f => inFav(f.id)).length;
+    return `<div class="grp${SECTIONS[k].kind === "verb" ? " vfam" : ""}"><h3>${SECTIONS[k].name} <small data-base="${SECTIONS[k].long}">${SECTIONS[k].long}${n ? ` · اخترتَ ${n}` : ""}</small></h3>
+      <div class="chips">${fs.map(f => `<button class="chip" data-pick="${f.id}" aria-pressed="${inFav(f.id)}" title="${esc(f.core)}">${f.root} <small>${esc(f.core)}</small></button>`).join("")}</div></div>`;
+  }).join("")}</div>`;
+}
+function syncPicker(){
+  document.querySelectorAll("[data-pick]").forEach(b => b.setAttribute("aria-pressed", inFav(b.dataset.pick)));
+  document.querySelectorAll(".picker .grp").forEach(g => { const sm = g.querySelector("h3 small"), n = g.querySelectorAll('[data-pick][aria-pressed="true"]').length; if (sm) sm.textContent = sm.dataset.base + (n ? ` · اخترتَ ${n}` : ""); });
+  const n = favIds().length;
+  document.querySelectorAll("[data-favn]").forEach(x => x.textContent = n);
+  document.querySelectorAll("[data-favshow]").forEach(b => b.disabled = !n);
+  const btn = document.querySelector('.secs button[data-sec="fav"]'); if (btn) btn.title = `عائلات اخترتها من الأقسام كلها (${n})`;
 }
 function bindCommon(){
   view.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
+  view.querySelectorAll("[data-favshow]").forEach(b => b.onclick = () => { setSec("fav"); go("today"); });
   view.querySelectorAll("[data-read]").forEach(b => b.onclick = () => go("stories", b.dataset.read));
   view.querySelectorAll("[data-quiz]").forEach(b => b.onclick = () => startFamily(b.dataset.quiz));
   view.querySelectorAll("[data-flash]").forEach(b => b.onclick = () => startFlash(b.dataset.flash));
@@ -540,13 +623,14 @@ function howHTML(w, f){
 }
 function vStories(id){
   let f = FAMILIES.find(x => x.id === id);
-  if (f && f.section !== sec) setSec(f.section);
+  if (isFav() && !FAMS.length && !f) { vFavEmpty(); return; }
+  if (f && f.section !== sec && !(isFav() && inFav(f.id))) setSec(f.section);
   if (!f) f = FAMS[0];
   curFam = f.id;
   view.innerHTML = `
-  <div class="chips" role="group" aria-label="العائلات">${FAMS.map(x => `<button class="chip" data-fam="${x.id}" aria-pressed="${x.id === f.id}">${x.root}</button>`).join("")}</div>
-  <article class="${hideAr ? "hide-ar" : ""}" id="art">
-    <div class="entry-head"><span class="big">${f.root}</span><span class="core">${f.core}</span><span class="lat">${esc(f.latin)}</span></div>
+  <div class="chips" role="group" aria-label="العائلات">${FAMS.map(x => `<button class="chip${isVerbFam(x) ? " vfam" : ""}" data-fam="${x.id}" aria-pressed="${x.id === f.id}">${x.root}</button>`).join("")}</div>
+  <article class="${hideAr ? "hide-ar" : ""}${isVerbFam(f) ? " vfam" : ""}" id="art">
+    <div class="entry-head"><span class="big">${f.root}</span><span class="core">${f.core}</span><span class="lat">${esc(f.latin)}</span>${isFav() ? `<span class="sec-tag muted" style="font-size:.85rem">من ${SECTIONS[f.section].name}</span>` : ""}${starBtn(f.id)}</div>
     <div class="story">
       ${f.image ? `<p class="image"><b>الصورة المحورية</b>${rich(f.image, f)}</p>` : ""}
       <p class="intro">${rich(f.intro, f)}</p>
@@ -661,7 +745,7 @@ function vAffix(id){
 function vRootAffixes(){
   const used = new Map();
   const add = (h, x) => { const a = AFX_HEAD.get(h); if (!a) return; if (!used.has(a.id)) used.set(a.id, { a, ws: [] }); const u = used.get(a.id); if (!u.ws.includes(x)) u.ws.push(x); };
-  SALL.forEach(x => { pxHeads(x.w).forEach(p => add(p.h, x)); const s = sxHead(x.w); if (s) add(s.h, x); });
+  SALL.filter(x => !isVerbFam(x.f)).forEach(x => { pxHeads(x.w).forEach(p => add(p.h, x)); const s = sxHead(x.w); if (s) add(s.h, x); });
   const rows = kind => [...used.values()].filter(u => (u.a.kind === "suffix") === kind).sort((p, q) => q.ws.length - p.ws.length);
   const table = (list, title) => list.length ? `<h2>${title}</h2><div class="tblwrap"><table class="ptable"><thead><tr><th>الصورة</th><th>المعنى الجامع</th><th>كلماتها في هذا القسم</th></tr></thead><tbody>${list.map(({ a, ws }) => `<tr><td>${afxLink(esc(a.head), a)}</td><td>${esc(a.core)}</td><td>${ws.map(x => `<button class="word" data-say="${x.w.w}">${x.w.w}</button>`).join("")}</td></tr>`).join("")}</tbody></table></div>` : "";
   const all = kind => AFFIXES.filter(a => (a.kind === "suffix") === kind).sort((p, q) => p.head.replace("‑", "").localeCompare(q.head.replace("‑", ""))).map(a => afxLink(esc(a.head), a)).join("");
@@ -675,7 +759,7 @@ function vRootAffixes(){
     <div class="panel"><h3>كل السوابق في الموقع</h3><div class="afx-all" style="margin-top:8px">${all(false)}</div></div>
     <div class="panel"><h3>كل اللواحق في الموقع</h3><div class="afx-all" style="margin-top:8px">${all(true)}</div></div>
   </div>`;
-  $("#pq").onclick = () => runQuiz(shuffle(SALL.filter(x => x.w.px).map(x => qPrefix(x))).slice(0, 15), { title: "السوابق · " + SECTIONS[sec].name, srs: true });
+  $("#pq").onclick = () => runQuiz(shuffle(SALL.filter(x => x.w.px && !isVerbFam(x.f)).map(x => qPrefix(x))).slice(0, 15), { title: "السوابق · " + SECTIONS[sec].name, srs: true });
   $("#sq").onclick = () => runQuiz(shuffle(SALL.filter(x => x.w.sx).map(x => qSuffix(x))).slice(0, 15), { title: "اللواحق · " + SECTIONS[sec].name, srs: true });
 }
 function vPrefixes(arg){
@@ -879,9 +963,9 @@ function startFlash(id){
 
 try { const vs = $("#voiceSel"); vs.value = mode; vs.onchange = () => { mode = vs.value; try { localStorage.setItem("ew-voice2", mode); } catch (e) {} say("respect"); }; } catch (e) {}
 document.querySelectorAll(".secs button").forEach(b => b.addEventListener("click", () => { if (quizActive) return; setSec(b.dataset.sec); render(tab, null); }));
-window.addEventListener("hashchange", () => { const k = decodeURIComponent((location.hash || "").slice(1)); if (quizActive) return; if (k.startsWith("x/") && AFX_ID.has(k.slice(2))) go("prefixes", { affix: k.slice(2) }); else if (FAMILIES.some(f => f.id === k)) go("stories", k); else if (["stories","practice","exam","prefixes","today"].includes(k)) go(k); });
+window.addEventListener("hashchange", () => { const k = decodeURIComponent((location.hash || "").slice(1)); if (quizActive) return; if (k.startsWith("x/") && AFX_ID.has(k.slice(2))) go("prefixes", { affix: k.slice(2) }); else if (FAMILIES.some(f => f.id === k)) go("stories", k); else if (k === "fav") { setSec("fav"); go("today"); } else if (["stories","practice","exam","prefixes","today"].includes(k)) go(k); });
 const h = (location.hash || "").slice(1);
-if (h.startsWith("x/") && AFX_ID.has(h.slice(2))) go("prefixes", { affix: h.slice(2) }); else if (FAMILIES.some(f => f.id === h)) go("stories", h); else if (["stories","practice","exam","prefixes"].includes(h)) go(h); else go("today");
+if (h.startsWith("x/") && AFX_ID.has(h.slice(2))) go("prefixes", { affix: h.slice(2) }); else if (FAMILIES.some(f => f.id === h)) go("stories", h); else if (h === "fav") { setSec("fav"); go("today"); } else if (["stories","practice","exam","prefixes"].includes(h)) go(h); else go("today");
 })();
 </script>
 
