@@ -1,0 +1,21 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const path = require('node:path');
+const root = path.join(__dirname, '..');
+const template = fs.readFileSync(path.join(root, 'src/template.html'), 'utf8');
+const code = template.slice(template.indexOf('const searchNorm ='), template.indexOf('let searchQuery ='));
+const context = vm.createContext({ FAMILIES: JSON.parse(fs.readFileSync(path.join(root, 'src/families.json'), 'utf8')) });
+vm.runInContext(code, context);
+const ids = q => Array.from(context.findFamilies(q), f => f.id);
+assert.equal(ids('TAIN')[0], 'tain');
+assert.equal(ids('  CoNtAiN  ')[0], 'tain');
+assert.ok(ids('المَسْك').includes('tain'));
+assert.deepEqual(ids('GET UP'), ['get']);
+assert.ok(context.findFamilies('DEFEAT').some(f => f.root.includes('FAC')));
+assert.ok(ids('PORTABLE').includes('port'));
+assert.ok(!ids('PORTAL').includes('port')); // An outsider must not count as a member.
+assert.deepEqual(ids('zzzzabsentfamily'), []);
+assert.deepEqual(ids(' !!! '), []);
+assert.deepEqual(ids('<img src=x onerror=alert(1)>'), []);
+console.log('Search: 10 checks passed');
