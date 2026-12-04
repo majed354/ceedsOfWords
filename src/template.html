@@ -341,6 +341,7 @@ const isFav = () => sec === "fav";
 const favIds = () => (P && Array.isArray(P.fav)) ? P.fav.filter(id => FAMILIES.some(f => f.id === id)) : [];
 const inFav = id => favIds().includes(id);
 const PV = { intr: "لازم: بلا مفعول", sep: "يُفصل: المفعول بين الفعل واللاحقة", ins: "لا يُفصل: المفعول بعد اللاحقة" };
+const entryCount = fs => `${fs.length} ${fs.some(f => f.kind === "semantic") ? (fs.length >= 3 && fs.length <= 10 ? "حكايات" : "حكاية") : "عائلة"}`;
 let sec = "tech", FAMS = [], SALL = [];
 try { const s = localStorage.getItem("ew-sec"); if (SECTIONS[s]) sec = s; } catch (e) {}
 function setSec(s){
@@ -352,7 +353,7 @@ function setSec(s){
   document.querySelectorAll(".secs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.sec === s ? "true" : "false"));
   const si = document.getElementById("secInfo"); if (si) {
     const nv = SALL.filter(x => isVerbFam(x.f)).length, nw = SALL.length - nv;
-    si.textContent = s === "fav" ? `${SECTIONS[s].long} · ${FAMS.length} عائلة · ${nw} كلمة${nv ? ` و${nv} تركيبًا` : ""}` : `${SECTIONS[s].long} · ${FAMS.length} عائلة · ${SALL.length} ${SECTIONS[s].kind === "verb" ? (SALL.length >= 3 && SALL.length <= 10 ? "تراكيب" : "تركيبًا") : "كلمة"}`;
+    si.textContent = s === "fav" ? `${SECTIONS[s].long} · ${entryCount(FAMS)} · ${nw} كلمة${nv ? ` و${nv} تركيبًا` : ""}` : `${SECTIONS[s].long} · ${entryCount(FAMS)} · ${SALL.length} ${SECTIONS[s].kind === "verb" ? (SALL.length >= 3 && SALL.length <= 10 ? "تراكيب" : "تركيبًا") : "كلمة"}`;
   }
   document.documentElement.dataset.kind = SECTIONS[s].kind || "word";
   const pt = document.querySelector('nav.tabs [data-tab="prefixes"]'); if (pt) pt.textContent = SECTIONS[s].kind === "verb" ? "اللواحق" : "السوابق واللواحق";
@@ -622,7 +623,7 @@ function vToday(){
   </div>
   <div class="fam-grid">${FAMS.map(f => `
     <div class="fam${isVerbFam(f) ? " vfam" : ""}">
-      <div class="t"><span class="root-t">${f.root}</span><span class="core">${f.core}</span></div>
+      <div class="t"><span class="root-t">${f.root}</span><span class="core">${f.core}</span></div>${f.kind === "semantic" ? `<span class="sec-tag">حكاية كلمة</span>` : ""}
       <div class="fmeta">${isFav() ? `<span class="sec-tag">${SECTIONS[f.section].name}</span>` : "<span></span>"}${starBtn(f.id, true)}</div>
       ${boxesHTML(f)}
       <span class="muted" style="font-size:.82rem">${famMastery(f)} من ${f.words.length} متقَنة</span>
@@ -704,7 +705,7 @@ function vStories(id){
   view.innerHTML = `
   <div class="chips" role="group" aria-label="العائلات">${FAMS.map(x => `<button class="chip${isVerbFam(x) ? " vfam" : ""}" data-fam="${x.id}" aria-pressed="${x.id === f.id}">${x.root}</button>`).join("")}</div>
   <article class="${hideAr ? "hide-ar" : ""}${isVerbFam(f) ? " vfam" : ""}" id="art">
-    <div class="entry-head"><span class="big">${f.root}</span><span class="core">${f.core}</span><span class="lat">${esc(f.latin)}</span>${isFav() ? `<span class="sec-tag muted" style="font-size:.85rem">من ${SECTIONS[f.section].name}</span>` : ""}${starBtn(f.id)}</div>
+    <div class="entry-head">${f.kind === "semantic" ? `<span class="sec-tag">حكاية كلمة</span>` : ""}<span class="big">${f.root}</span><span class="core">${f.core}</span><span class="lat">${esc(f.latin)}</span>${isFav() ? `<span class="sec-tag muted" style="font-size:.85rem">من ${SECTIONS[f.section].name}</span>` : ""}${starBtn(f.id)}</div>
     <div class="story">
       ${f.image ? `<p class="image"><b>الصورة المحورية</b>${rich(f.image, f)}</p>` : ""}
       <p class="intro">${rich(f.intro, f)}</p>
@@ -718,13 +719,13 @@ function vStories(id){
       <label class="row" style="gap:8px;font-size:.9rem;cursor:pointer"><input type="checkbox" id="hideAr" ${hideAr ? "checked" : ""}> أخفِ المعاني لأختبر نفسي</label></div>
     <div class="sum">${f.words.map(w => `<div class="it"><div class="row" style="gap:8px;justify-content:space-between"><button class="word" data-say="${w.w}">${w.w}</button>${spk(w.w)}</div><span class="m">${esc(w.m)}</span><span class="a">← ${esc(w.ar)}</span></div>`).join("")}</div>
     <div class="extra">
-      <div class="panel"><h3>فروع للقراءة</h3><div class="branches">${f.branches.map(([a, b]) => `<div><button class="word" data-say="${esc(a)}">${esc(a)}</button><span>${rich(b, f)}</span></div>`).join("")}</div></div>
+      <div class="panel"><h3>${f.kind === "semantic" ? "تعبيرات للقراءة" : "فروع للقراءة"}</h3><div class="branches">${f.branches.map(([a, b]) => `<div><button class="word" data-say="${esc(a)}">${esc(a)}</button><span>${rich(b, f)}</span></div>`).join("")}</div></div>
       <div class="panel"><h3 class="row" style="justify-content:space-between">${SECTIONS[f.section].usage} ${spk(f.exam.en, "انطق الجملة")}</h3><p class="examline">${esc(f.exam.en)}</p><p style="margin-top:8px;font-family:var(--f-body)">${esc(f.exam.ar)}</p></div>
     </div>
     ${moreHTML(f)}
     <div class="note"><b>تنبيه: </b>${rich(f.note, f)}</div>
     ${(f.connections || []).length ? `<div class="panel stack" style="margin-top:16px"><h3>صلات بين الحكايات</h3>${f.connections.map(link => `<div><a class="back" href="#${esc(link.id)}">${esc(link.label)}</a><p class="muted">${esc(link.note)}</p></div>`).join("")}</div>` : ""}
-    <div class="row" style="margin-top:20px"><button class="btn" data-quiz="${f.id}">اختبر هذه العائلة</button><button class="btn ghost" data-flash="${f.id}">بطاقات العائلة</button></div>
+    <div class="row" style="margin-top:20px"><button class="btn" data-quiz="${f.id}">${f.kind === "semantic" ? "اختبر هذه الحكاية" : "اختبر هذه العائلة"}</button><button class="btn ghost" data-flash="${f.id}">${f.kind === "semantic" ? "بطاقات الكلمة" : "بطاقات العائلة"}</button></div>
   </article>`;
   view.querySelectorAll("[data-fam]").forEach(b => b.onclick = () => go("stories", b.dataset.fam));
   $("#hideAr").onchange = e => { hideAr = e.target.checked; try { localStorage.setItem("ew-hide", hideAr ? "1" : "0"); } catch (x) {} $("#art").classList.toggle("hide-ar", hideAr); };
@@ -891,7 +892,7 @@ function qCore(x){
   let pool = [...new Set(FAMS.filter(f => f !== x.f && f.core !== x.f.core).map(f => f.core))];
   if (pool.length < 3) pool = [...new Set(FAMILIES.filter(f => f !== x.f && f.core !== x.f.core).map(f => f.core))];
   const d = pick(pool, 3);
-  return { kind: "العائلة", key: x.key, f: x.f, prompt: `<span class="big">${x.w.w}</span> من عائلة تدور حول:`, say: x.w.w, opts: shuffle([x.f.core, ...d]), a: x.f.core, en: false };
+  return { kind: x.f.kind === "semantic" ? "الصورة المحورية" : "العائلة", key: x.key, f: x.f, prompt: x.f.kind === "semantic" ? `تدور صورة <span class="big">${x.w.w}</span> حول:` : `<span class="big">${x.w.w}</span> من عائلة تدور حول:`, say: x.w.w, opts: shuffle([x.f.core, ...d]), a: x.f.core, en: false };
 }
 function qCloze(f, c){ return { kind: "السياق", key: null, f, prompt: `اختر الكلمة التي تكمل الجملة:<span class="sent">${esc(c.s).replace("___", "<u>&nbsp;</u>")}</span>`, opts: shuffle(c.o), a: c.a, en: true, after: { en: c.s.replace("___", c.a), ar: c.ar } }; }
 function qOutsider(f, o){
@@ -921,7 +922,7 @@ function famQuestions(f){
   qs = qs.concat(pick(pxs, 2).map(qPrefix), pick(xs, 1).map(qReverse), f.cloze.map(c => qCloze(f, c)), f.outsiders.map(o => qOutsider(f, o)));
   return shuffle(qs);
 }
-function startFamily(id){ const f = FAMILIES.find(x => x.id === id); runQuiz(famQuestions(f), { title: "عائلة " + f.root, srs: true, fam: f }); }
+function startFamily(id){ const f = FAMILIES.find(x => x.id === id); runQuiz(famQuestions(f), { title: (f.kind === "semantic" ? "حكاية " : "عائلة ") + f.root, srs: true, fam: f }); }
 function startExam(n){
   const builders = [qMeaning, qReverse, qImage, qCore];
   let qs = pick(SALL, Math.round(n * .6)).map(x => pick(builders, 1)[0](x));

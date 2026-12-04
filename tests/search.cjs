@@ -25,4 +25,8 @@ assert.equal(context.findFamilies('Furniture')[0].section, 'additions');
 assert.ok(ids('PERFORM').includes('furnish'));
 assert.ok(!ids('PERFORM').includes('form')); // An outsider reference is not membership.
 assert.ok(ids('PERFORMANCE').includes('furnish'));
-console.log('Search: 16 checks passed');
+assert.equal(ids('candidates')[0], 'cand');
+assert.equal(ids('cumulative')[0], 'cumul');
+assert.equal(ids('threshold')[0], 'threshold');
+assert.ok(!ids('threshold').includes('v_hold'));
+console.log('Search: 20 checks passed');
