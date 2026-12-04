@@ -5,7 +5,8 @@ const path = require('node:path');
 const root = path.join(__dirname, '..');
 const template = fs.readFileSync(path.join(root, 'src/template.html'), 'utf8');
 const code = template.slice(template.indexOf('const searchNorm ='), template.indexOf('let searchQuery ='));
-const context = vm.createContext({ FAMILIES: JSON.parse(fs.readFileSync(path.join(root, 'src/families.json'), 'utf8')) });
+const families = ['families', 'additions'].flatMap(name => JSON.parse(fs.readFileSync(path.join(root, 'src', name + '.json'), 'utf8')));
+const context = vm.createContext({ FAMILIES: families });
 vm.runInContext(code, context);
 const ids = q => Array.from(context.findFamilies(q), f => f.id);
 assert.equal(ids('TAIN')[0], 'tain');
@@ -18,4 +19,7 @@ assert.ok(!ids('PORTAL').includes('port')); // An outsider must not count as a m
 assert.deepEqual(ids('zzzzabsentfamily'), []);
 assert.deepEqual(ids(' !!! '), []);
 assert.deepEqual(ids('<img src=x onerror=alert(1)>'), []);
-console.log('Search: 10 checks passed');
+assert.equal(ids('Furniture')[0], 'furnish');
+assert.equal(ids('Retailer')[0], 'taill');
+assert.equal(context.findFamilies('Furniture')[0].section, 'additions');
+console.log('Search: 13 checks passed');

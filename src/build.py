@@ -5,6 +5,12 @@ import json, os
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 src = os.path.join(root, 'src')
 data = json.load(open(os.path.join(src, 'families.json')))
+additions = json.load(open(os.path.join(src, 'additions.json')))
+if any(f.get('section') != 'additions' for f in additions):
+    raise ValueError('Every added family must belong to the additions section')
+data = data + additions
+if len({f['id'] for f in data}) != len(data):
+    raise ValueError('Duplicate family id')
 audio = json.load(open(os.path.join(src, 'audio_manifest.json')))
 affixes = json.load(open(os.path.join(src, 'affixes.json')))
 page = open(os.path.join(src, 'template.html')).read()
