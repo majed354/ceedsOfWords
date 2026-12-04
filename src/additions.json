@@ -159,6 +159,27 @@
         "a": "furniture",
         "ar": "الغرفة فارغة؛ نحتاج إلى شراء بعض الأثاث."
       }
+    ],
+    "more": [
+      {
+        "w": "PERFORM",
+        "kind": "hidden",
+        "lvl": "—",
+        "ar": "يؤدّي / ينجز",
+        "how": "من parfornir: أنجز، من par-: تمامًا وfornir: جهّز وأنجز. تغيّر رسمها بتأثير forme؛ فهي من سلالة FURNISH، وليست من FORM.",
+        "bt": "doc",
+        "src": "https://www.etymonline.com/word/perform",
+        "kin": [
+          "PERFORMANCE"
+        ]
+      }
+    ],
+    "connections": [
+      {
+        "id": "form",
+        "label": "الفرق بين PERFORM وFORM",
+        "note": "الأصل المشترك مع FURNISH لا يجعل PERFORM من عائلة FORM؛ تأثّر الرسم بها فقط."
+      }
     ]
   },
   {

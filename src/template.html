@@ -723,6 +723,7 @@ function vStories(id){
     </div>
     ${moreHTML(f)}
     <div class="note"><b>تنبيه: </b>${rich(f.note, f)}</div>
+    ${(f.connections || []).length ? `<div class="panel stack" style="margin-top:16px"><h3>صلات بين الحكايات</h3>${f.connections.map(link => `<div><a class="back" href="#${esc(link.id)}">${esc(link.label)}</a><p class="muted">${esc(link.note)}</p></div>`).join("")}</div>` : ""}
     <div class="row" style="margin-top:20px"><button class="btn" data-quiz="${f.id}">اختبر هذه العائلة</button><button class="btn ghost" data-flash="${f.id}">بطاقات العائلة</button></div>
   </article>`;
   view.querySelectorAll("[data-fam]").forEach(b => b.onclick = () => go("stories", b.dataset.fam));

@@ -22,4 +22,7 @@ assert.deepEqual(ids('<img src=x onerror=alert(1)>'), []);
 assert.equal(ids('Furniture')[0], 'furnish');
 assert.equal(ids('Retailer')[0], 'taill');
 assert.equal(context.findFamilies('Furniture')[0].section, 'additions');
-console.log('Search: 13 checks passed');
+assert.ok(ids('PERFORM').includes('furnish'));
+assert.ok(!ids('PERFORM').includes('form')); // An outsider reference is not membership.
+assert.ok(ids('PERFORMANCE').includes('furnish'));
+console.log('Search: 16 checks passed');

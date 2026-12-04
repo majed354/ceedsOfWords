@@ -11,6 +11,11 @@ if any(f.get('section') != 'additions' for f in additions):
 data = data + additions
 if len({f['id'] for f in data}) != len(data):
     raise ValueError('Duplicate family id')
+family_ids = {f['id'] for f in data}
+for family in data:
+    for connection in family.get('connections', []):
+        if connection['id'] not in family_ids:
+            raise ValueError('Unknown connected family: ' + connection['id'])
 audio = json.load(open(os.path.join(src, 'audio_manifest.json')))
 affixes = json.load(open(os.path.join(src, 'affixes.json')))
 page = open(os.path.join(src, 'template.html')).read()
