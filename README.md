@@ -36,7 +36,9 @@
 
 طريقة قبول الاقتراح وصياغة حكاية قابلة للتذكّر موثّقة في `docs/story-method.md`، وأدلة الإضافة الأولى في `docs/additions-review.md`.
 
-تظهر الكلمات المقترحة التابعة لعائلة قائمة في `src/addition_links.json` بروابط في المضافات، دون نسخ بيانات العائلة أو تغيير قسمها وتقدّمها. من ذلك CONSISTENCY في SIST، وOMIT في MIT/MISS، وASSUMPTIONS في EMPT/SUME. وتنضم إليها MAINTENANCE في TAIN. تفاصيل دفعة 2026-12-11 في `docs/four-words-2026-12-11.md` و`docs/adopting-maintenance-2026-12-11.md`.
+تظهر الكلمات المقترحة التابعة لعائلة قائمة في `src/addition_links.json` بروابط في المضافات، دون نسخ بيانات العائلة أو تغيير قسمها وتقدّمها. من ذلك CONSISTENCY في SIST، وOMIT في MIT/MISS، وASSUMPTIONS في SUME/SUMPT. وتنضم إليها MAINTENANCE في TAIN. تفاصيل دفعة 2026-12-11 في `docs/four-words-2026-12-11.md` و`docs/adopting-maintenance-2026-12-11.md`.
+
+بطلب ماجد فُصل عرض EMPT وSUME إلى حكايتين في B2.2: `#empt` لـ SAMPLE وPROMPT، و`#sum` لـ CONSUME وASSUME وASSUMPTION وRESUME، مع إحالة توثّق الصلة الاشتقاقية. مفاتيح التقدّم ثابتة، ويُحفظ اختيار الحافظة القديم للجزأين مرة واحدة. التفاصيل في `docs/empt-sume-resist-2026-12-11.md`.
 
 ## البحث واقتراح العائلات
 

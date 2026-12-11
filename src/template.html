@@ -365,10 +365,19 @@ const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { c
 const pick = (a, n) => shuffle(a).slice(0, n);
 
 /* ---------- progress store ---------- */
+function migrateFamilySplit(progress){
+  if (!progress.migrations || typeof progress.migrations !== "object" || Array.isArray(progress.migrations)) progress.migrations = {};
+  if (progress.migrations.sumEmptSplit) return;
+  if (!Array.isArray(progress.fav)) progress.fav = [];
+  if (progress.fav.includes("sum") && !progress.fav.includes("empt")) progress.fav.push("empt");
+  progress.migrations.sumEmptSplit = true;
+}
 const LS = "ew-progress-v1";
 let P = { cards: {}, exams: [], updatedAt: 0 };
 try { const raw = localStorage.getItem(LS); if (raw) P = Object.assign(P, JSON.parse(raw)); } catch (e) {}
 if (!Array.isArray(P.fav)) P.fav = [];
+migrateFamilySplit(P);
+saveLocal();
 setSec(sec);
 let remote = null, writing = false, pending = false, timer = null;
 function card(k){ return P.cards[k] || { b: 0, d: 0, r: 0, x: 0 }; }
@@ -401,7 +410,7 @@ function setSync(on){
     remote = { ref };
     if (snap.exists) {
       const d = snap.data();
-      if ((d.updatedAt || 0) > (P.updatedAt || 0)) { P = Object.assign({ cards: {}, exams: [], fav: [] }, JSON.parse(JSON.stringify(d))); if (!Array.isArray(P.fav)) P.fav = []; saveLocal(); setSec(sec); rerender(); }
+      if ((d.updatedAt || 0) > (P.updatedAt || 0)) { P = Object.assign({ cards: {}, exams: [], fav: [] }, JSON.parse(JSON.stringify(d))); migrateFamilySplit(P); saveLocal(); setSec(sec); rerender(); }
       else if ((P.updatedAt || 0) > (d.updatedAt || 0)) flush();
     } else if (P.updatedAt) flush();
     setSync(true);
