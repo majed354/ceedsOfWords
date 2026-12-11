@@ -302,6 +302,7 @@ a.px.sfx:hover,a.px.sfx:focus-visible{background:var(--lapis);color:var(--card)}
 <script>
 const FAMILIES = /*__DATA__*/;
 const AFFIXES = /*__AFFIX__*/;
+const ADDITION_LINKS = /*__ADDITION_LINKS__*/;
 (function(){
 "use strict";
 const $ = (s, r=document) => r.querySelector(s);
@@ -589,6 +590,13 @@ function vFavEmpty(){
   </div>`;
   bindCommon();
 }
+function additionLinksHTML(){
+  if (sec !== "additions" || !ADDITION_LINKS.length) return "";
+  return `<section class="panel" style="margin:16px 0"><h2>اقتراحات متصلة بحكايات موجودة</h2><p class="muted">تجد كلماتكم هنا بروابط إلى عائلاتها؛ القراءة والتدريب والحفظ في الحافظة متاحة هناك.</p><div class="fam-grid">${ADDITION_LINKS.map(link => {
+    const f = FAMILIES.find(f => f.id === link.family_id);
+    return `<div><h3><bdi class="en">${esc(link.word)}</bdi></h3><p>${esc(link.note)}</p><a class="back" href="#${esc(f.id)}">حكايتها: ${esc(f.root)} · ${SECTIONS[f.section].name}</a></div>`;
+  }).join("")}</div></section>`;
+}
 function vToday(){
   if (isFav() && !FAMS.length) { vFavEmpty(); return; }
   const due = dueList(), fresh = newList();
@@ -611,6 +619,7 @@ function vToday(){
       <button class="btn ghost" data-go="stories">اقرأ الحكايات</button></div>
     </div>
   </section>
+  ${additionLinksHTML()}
   <div class="stats">
     <div class="stat"><b>${seen} <small style="font-size:.9rem;color:var(--muted);font-weight:500">من ${SALL.length}</small></b><span>كلمة بدأت تعلّمها</span></div>
     <div class="stat"><b>${mastered}</b><span>كلمة أتقنتها (الدرجة 4 فأعلى)</span></div>
@@ -703,6 +712,7 @@ function vStories(id){
   if (!f) f = FAMS[0];
   curFam = f.id;
   view.innerHTML = `
+  ${additionLinksHTML()}
   <div class="chips" role="group" aria-label="العائلات">${FAMS.map(x => `<button class="chip${isVerbFam(x) ? " vfam" : ""}" data-fam="${x.id}" aria-pressed="${x.id === f.id}">${x.root}</button>`).join("")}</div>
   <article class="${hideAr ? "hide-ar" : ""}${isVerbFam(f) ? " vfam" : ""}" id="art">
     <div class="entry-head">${f.kind === "semantic" ? `<span class="sec-tag">حكاية كلمة</span>` : ""}<span class="big">${f.root}</span><span class="core">${f.core}</span><span class="lat">${esc(f.latin)}</span>${isFav() ? `<span class="sec-tag muted" style="font-size:.85rem">من ${SECTIONS[f.section].name}</span>` : ""}${starBtn(f.id)}</div>

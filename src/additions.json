@@ -1,5 +1,161 @@
 [
   {
+    "id": "distingu",
+    "section": "additions",
+    "root": "DISTINGU / DISTINCT",
+    "latin": "Distinguere / Distinctus",
+    "core": "الفصل والتمييز",
+    "image": "صورة للتذكّر: شيئان متشابهان نلاحظ بينهما فرقًا؛ فينفصل أحدهما عن الآخر في إدراكنا، وتدلّ علامة خاصة على كلٍّ منهما.",
+    "intro": "أصغر أساس موثّق نبدأ منه هنا هو الفعل اللاتيني Distinguere: يفصل بين الأشياء ويميّزها، واسم مفعوله Distinctus. فيه DIS بمعنى الفصل؛ أما تفسير الجزء الأقدم Stinguere بالوخز أو الدفع فمختلف فيه، فلا نجزم له بحكاية. ثم ننظر: أنلاحظ الفرق فنميّز، أم نصف ما تميّز، أم نسمّي الفرق نفسه، أم ننظر إلى العلامة التي تميّزه، أم إلى شخص برز بفضله؟",
+    "words": [
+      {
+        "w": "DISTINGUISH",
+        "px": "DIS",
+        "pxm": "في جهات متفرّقة",
+        "p": "فإذا تشابه عليك شيئان، ثم لاحظت ما يفصل أحدهما عن الآخر، فقد ميّزت بينهما: DISTINGUISH؛ ومنه distinguish one voice from another: يميّز صوتًا من آخر. ليس الفصل هنا نقل الجسمين بعيدًا، بل فصل صورتيهما في إدراكك بالفرق الذي تعرفه. وقد تكون الصفة نفسها هي التي تميّز الشيء: a red door distinguishes this house، باب أحمر يميّز هذا البيت.",
+        "m": "تدرك الفرق الذي يفصل شيئًا عن غيره، أو تمنحه ما يميّزه",
+        "ar": "يميّز / يفرّق بين",
+        "et": "من الفرنسية distinguer وجذعها distinguiss-، أو من اللاتينية distinguere: فصل وميّز. التحليل إلى dis- والجزء -stinguere موثّق، لكن معنى الجزء الأبعد وجسره مختلف فيه. نهاية ‑ISH مرتبطة بتاريخ الصيغة الفرنسية وأشباهها، وليست هنا لاحقة «شبيه بـ».",
+        "br": [
+          "distinguere: فصل وميّز",
+          "distinguer / distinguiss-",
+          "distinguish: يعرف الفرق أو يُظهر ما يميّز"
+        ],
+        "bt": "doc",
+        "cf": "high",
+        "src": "https://www.etymonline.com/word/distinguish"
+      },
+      {
+        "w": "DISTINCT",
+        "px": null,
+        "pxm": null,
+        "p": "وأما ما عرفت حدّه وفصلته في إدراكك عن غيره، فهو متميّز أو منفصل: DISTINCT؛ كمسألتين مختلفتين: two distinct issues. وإذا انفصل الصوت عن الضجيج حتى أدركته بوضوح، فهو واضح أيضًا: a distinct sound. فالمعنيان من زوال الاختلاط: شيء غير غيره، أو شيء بيّن يمكن إدراكه.",
+        "m": "منفصل عن غيره في الهوية، أو واضح لا يختلط بما حوله",
+        "ar": "متميّز / منفصل؛ واضح",
+        "et": "من distinctus، اسم مفعول distinguere؛ جاء عبر الفرنسية القديمة وفعل إنجليزي قديم distincten. ليس صفة صنعتها الإنجليزية بحذف نهاية DISTINGUISH. عُرف للاختلاف وللوضوح الحسي.",
+        "br": [
+          "distinguere: يميّز ويفصل",
+          "distinctus: مفصول مميّز",
+          "distinct: مختلف عن غيره أو بيّن"
+        ],
+        "bt": "doc",
+        "cf": "high",
+        "src": "https://www.etymonline.com/word/distinct"
+      },
+      {
+        "w": "DISTINCTION",
+        "px": null,
+        "pxm": null,
+        "p": "وإذا سمّيت الفصل بين الشيئين أو الفرق الذي يبيّن أحدهما من الآخر، فهو DISTINCTION؛ ومنه the distinction between fact and opinion: الفرق بين الحقيقة والرأي. وقد يكون الفصل عن سائر الناس بفضل أو إنجاز، فيكون تميّزًا أو امتيازًا: with distinction. فاسم الحدث أو نتيجته هنا ‑ION، وقد جاءت الصيغة مع الاسم من أصله اللاتيني عبر الفرنسية.",
+        "m": "الفرق أو فعل التمييز؛ ثم التميّز الذي يرفع صاحبه بين أقرانه",
+        "ar": "فرق / تمييز؛ تميّز أو امتياز",
+        "et": "من الفرنسية distinction واللاتينية distinctionem وdistinctio: فصل وتمييز، اسم حدث من جذع اسم مفعول distinguere. معنى الفضل والامتياز تطور موثّق في الإنجليزية.",
+        "br": [
+          "distinguere: فصل وميّز",
+          "distinctio: الفصل أو التمييز",
+          "distinction: الفرق، ثم ما يمنح صاحبه تميّزًا"
+        ],
+        "bt": "doc",
+        "cf": "high",
+        "src": "https://www.etymonline.com/word/distinction",
+        "sx": "‑ION",
+        "sxm": "اسم الحدث أو نتيجته",
+        "sxw": true
+      },
+      {
+        "w": "DISTINCTIVE",
+        "px": null,
+        "pxm": null,
+        "p": "وأما الصفة التي تدلّك على صاحبها وتجعله متميّزًا عمّا يشبهه، فهي DISTINCTIVE؛ كرائحة خاصة تتعرّف بها إلى طعام، أو طريقة كلام تعرف بها شخصًا. فـ ‑IVE تصف هنا ما من شأنه أن يميّز؛ ليست مجرد صفة واضحة، بل سمة تساعدك على التعرف إلى هوية صاحبها.",
+        "m": "صفة تميّز صاحبها وتدلّ على هويته أو طابعه الخاص",
+        "ar": "مميِّز / ذو طابع خاص",
+        "et": "من الفرنسية distinctif أو اللاتينية الوسيطة distinctivus، من جذع distinct- للفعل distinguere؛ من معانيها ما يُظهر الفرق أو الطابع الخاص.",
+        "br": [
+          "distinct-: جذع اسم المفعول",
+          "distinctivus / distinctif: يُظهر الفرق",
+          "distinctive: ذو سمة مميِّزة"
+        ],
+        "bt": "doc",
+        "cf": "high",
+        "src": "https://www.etymonline.com/word/distinctive",
+        "sx": "‑IVE",
+        "sxm": "صفة: من شأنه أن",
+        "sxw": true,
+        "sources": [
+          {
+            "title": "المعاني في Merriam-Webster",
+            "url": "https://www.merriam-webster.com/dictionary/distinctive"
+          }
+        ]
+      },
+      {
+        "w": "DISTINGUISHED",
+        "px": null,
+        "pxm": null,
+        "p": "ثم قد يتميّز الإنسان عن أقرانه بإنجاز أو علم، فيُعرف بفضله وتبرز مكانته: DISTINGUISHED؛ ومنه a distinguished scholar: عالم بارز. و‑ED تجعل الفعل في صورة اسم المفعول المستعمل صفة؛ فصاحبنا قد تميّز وعُرف بما رفع مكانته. هذا وجه مخصوص من التميّز، لا مجرد كونه مختلفًا في أي شيء.",
+        "m": "تميّز بين أقرانه بفضل أو إنجاز حتى عُرف وبرز",
+        "ar": "بارز / مرموق / متميّز",
+        "et": "صفة من اسم مفعول distinguish. عُرفت أولًا للمفصول عن أشباهه، ثم لمن برز بقدراته أو إنجازه ومكانته منذ أوائل القرن الثامن عشر.",
+        "br": [
+          "distinguish: يميّز",
+          "distinguished: مميَّز عن غيره",
+          "مع التفوق والإنجاز: بارز مرموق"
+        ],
+        "bt": "shift",
+        "cf": "high",
+        "src": "https://www.etymonline.com/word/distinguished",
+        "sx": "‑ED",
+        "sxm": "صفة من اسم المفعول",
+        "sxw": false
+      }
+    ],
+    "closing": "وهكذا تبعت المعاني الفصل والتمييز: أدركنا الفرق فميّزنا، ووصفنا ما انفصل في إدراكنا فكان مختلفًا أو واضحًا، وسمّينا الفرق فكان تمييزًا، ونظرنا إلى السمة الدالّة على صاحبها فكانت مميِّزة، وإلى من برز بفضله فكان مرموقًا.",
+    "branches": [
+      [
+        "DISTINCTLY",
+        "بوضوح؛ DISTINCT مع ‑LY"
+      ],
+      [
+        "DISTINGUISHABLE",
+        "يمكن تمييزه؛ DISTINGUISH مع ‑ABLE"
+      ],
+      [
+        "INDISTINCT",
+        "غير واضح؛ من اللاتينية indistinctus، وفيه IN للنفي"
+      ]
+    ],
+    "exam": {
+      "en": "A distinctive voice helps us distinguish one speaker from another.",
+      "ar": "يساعدنا الصوت ذو الطابع الخاص على تمييز متحدث من آخر."
+    },
+    "note": "هذه حكاية سلالة Distinguere الموثّقة، ولا نجزم بأن أصلها الأبعد وخز بعلامات؛ يناقش المصدر تفسيرًا آخر بالدفع والفصل. لا ننسب إليها STING أو STRING لمجرد الشبه، ولا نقسم نهاية DISTINGUISH على أنها ‑ISH بمعنى «شبيه بـ». وDISTINCT: مختلف أو واضح، وDISTINCTIVE: له سمة تميّزه، وDISTINGUISHED: بارز مرموق. وترتيب السرد يشرح المعنى ولا يزعم أن الكلمات دخلت الإنجليزية بهذا الترتيب.",
+    "outsiders": [],
+    "cloze": [
+      {
+        "s": "The twins look alike, but I can ___ them by their voices.",
+        "a": "distinguish",
+        "o": [
+          "distinguish",
+          "distinction",
+          "distinctive",
+          "distinguished"
+        ],
+        "ar": "يشبه التوأمان أحدهما الآخر، لكن يمكنني التمييز بينهما من صوتيهما."
+      },
+      {
+        "s": "She is a ___ scholar, respected for her important discoveries.",
+        "a": "distinguished",
+        "o": [
+          "distinguished",
+          "indistinct",
+          "distinction",
+          "distinguish"
+        ],
+        "ar": "هي عالمة مرموقة يحترمها الناس لاكتشافاتها المهمة."
+      }
+    ]
+  },
+  {
     "id": "estim",
     "section": "additions",
     "root": "ESTIM",
