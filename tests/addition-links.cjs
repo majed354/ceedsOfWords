@@ -19,4 +19,4 @@ for (const link of links) {
 }
 context.sec = 'b1';
 assert.equal(context.additionLinksHTML(), '');
-console.log('Addition links: three canonical families, no duplicate membership, section visibility passed');
+console.log(`Addition links: ${links.length} canonical links, no duplicate membership, section visibility passed`);
